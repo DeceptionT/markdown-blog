@@ -38,12 +38,35 @@ tags: ["标签1", "标签2"]
 
 ## 部署到 Vercel
 
-1. 将项目推送到 Git 仓库（GitHub / GitLab / Bitbucket）
+1. 将项目推送到 GitHub 仓库
 2. 登录 [Vercel](https://vercel.com)，点击 **Add New Project**
-3. 导入该仓库，保持默认设置（Framework Preset: **Next.js**）
+3. 导入该 GitHub 仓库，保持默认设置（Framework Preset: **Next.js**）
 4. 点击 **Deploy**
 
 之后每次向主分支推送代码，Vercel 会自动重新构建并发布。
+
+## 同步到 GitHub
+
+### 方式一：在 Cursor 中创建仓库（推荐）
+
+在 Agent 对话界面点击 **Create repo**，按提示创建 GitHub 仓库，代码会自动同步。
+
+### 方式二：使用 GitHub CLI
+
+```bash
+# 1. 登录 GitHub（按提示在浏览器中完成授权）
+gh auth login
+
+# 2. 创建仓库并推送（仓库名可自定义）
+./scripts/sync-github.sh markdown-blog public
+```
+
+### 方式三：手动关联已有仓库
+
+```bash
+git remote add github https://github.com/<你的用户名>/<仓库名>.git
+git push -u github main
+```
 
 ## 项目结构
 
